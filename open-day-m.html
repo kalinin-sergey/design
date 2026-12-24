@@ -21,6 +21,17 @@
 <meta property="og:image:alt" content="Sergey Kalinin, web and graphic design works">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kalinin-sergey.github.io/design/images/og-cover.jpg">
+<script>
+(function(){
+  function go(v){ if(!v.paused) return; var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  function fix(v){ if(v.__ap) return; v.__ap=1; v.muted=true; v.defaultMuted=true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); go(v); }
+  function scan(){ document.querySelectorAll('video[autoplay]').forEach(fix); }
+  new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',scan);
+  ['touchstart','pointerdown','scroll','keydown'].forEach(function(e){ addEventListener(e,function(){ document.querySelectorAll('video[autoplay]').forEach(go); },{once:true,passive:true}); });
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) document.querySelectorAll('video[autoplay]').forEach(go); });
+})();
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-873HK5X5HX"></script>
 <script>

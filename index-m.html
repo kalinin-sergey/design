@@ -21,6 +21,17 @@
 <meta property="og:image:alt" content="Sergey Kalinin, web and graphic design works">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://kalinin-sergey.github.io/design/images/og-cover.jpg">
+<script>
+(function(){
+  function go(v){ if(!v.paused) return; var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
+  function fix(v){ if(v.__ap) return; v.__ap=1; v.muted=true; v.defaultMuted=true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); go(v); }
+  function scan(){ document.querySelectorAll('video[autoplay]').forEach(fix); }
+  new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
+  document.addEventListener('DOMContentLoaded',scan);
+  ['touchstart','pointerdown','scroll','keydown'].forEach(function(e){ addEventListener(e,function(){ document.querySelectorAll('video[autoplay]').forEach(go); },{once:true,passive:true}); });
+  document.addEventListener('visibilitychange',function(){ if(!document.hidden) document.querySelectorAll('video[autoplay]').forEach(go); });
+})();
+</script>
 <!-- Google tag (gtag.js) -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-873HK5X5HX"></script>
 <script>
@@ -340,8 +351,8 @@ html,body{margin:0;background:#070709}
 .cta b{display:flex;align-items:center;gap:14px;font-weight:700;font-size:clamp(20px,2vw,36px);line-height:1.1;letter-spacing:.04em;text-transform:uppercase}
 .cta b svg{width:.95em;height:.95em;flex:none}
 .cta i{font-style:normal;font-weight:500;font-size:clamp(11px,.85vw,14px);letter-spacing:.14em;text-transform:uppercase;opacity:.72}
-@media (max-width:820px){.allp{height:auto;padding:36px 0 12px}.cta{position:relative;translate:none;width:100%;padding:24px 20px;gap:8px;white-space:normal;box-shadow:0 0 0 6px var(--bg),0 0 0 8px rgba(255,229,59,.55),0 0 44px 4px rgba(255,229,59,.25)}.cta b{font-size:22px}.cta i{font-size:11px;line-height:1.5}}
-@media (max-width:820px){#works .main{padding-left:20px}}
+@media (max-width:820px){.allp{height:auto;padding:36px 0 12px}.cta{position:relative;left:auto;translate:none;width:100%;padding:24px 20px;gap:8px;white-space:normal;box-shadow:0 0 0 6px var(--bg),0 0 0 8px rgba(255,229,59,.55),0 0 44px 4px rgba(255,229,59,.25)}.cta b{font-size:22px}.cta i{font-size:11px;line-height:1.5}}
+@media (max-width:820px){#works .main{padding-left:20px}.fx{row-gap:56px}}
 
 /* header v3, classic: transparent, logo left, hamburger right, icons invert against what is behind */
 .tl{display:none!important}
