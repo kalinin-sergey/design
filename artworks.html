@@ -23,13 +23,24 @@
 <meta name="twitter:image" content="https://kalinin-sergey.github.io/design/images/og-cover.jpg">
 <script>
 (function(){
-  function go(v){ if(!v.paused) return; var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
-  function fix(v){ if(v.__ap) return; v.__ap=1; v.muted=true; v.defaultMuted=true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); go(v); }
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var v = e.target;
+      if (e.isIntersecting) { if (v.preload !== 'auto') v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+      else if (!v.paused) v.pause();
+    });
+  }, { rootMargin: '200px 0px', threshold: 0 }) : null;
+  function fix(v){
+    if (v.__ap) return; v.__ap = 1;
+    v.muted = true; v.defaultMuted = true; v.setAttribute('muted',''); v.setAttribute('playsinline','');
+    if (io) io.observe(v); else { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+  }
   function scan(){ document.querySelectorAll('video[autoplay]').forEach(fix); }
-  new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
-  document.addEventListener('DOMContentLoaded',scan);
-  ['touchstart','pointerdown','scroll','keydown'].forEach(function(e){ addEventListener(e,function(){ document.querySelectorAll('video[autoplay]').forEach(go); },{once:true,passive:true}); });
-  document.addEventListener('visibilitychange',function(){ if(!document.hidden) document.querySelectorAll('video[autoplay]').forEach(go); });
+  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', scan);
+  ['touchstart','pointerdown','keydown'].forEach(function(ev){ addEventListener(ev, function(){
+    document.querySelectorAll('video[autoplay]').forEach(function(v){ var r = v.getBoundingClientRect(); if (v.paused && r.bottom > 0 && r.top < innerHeight) v.play().catch(function(){}); });
+  }, { once: true, passive: true }); });
 })();
 </script>
 <!-- Google tag (gtag.js) -->

@@ -23,13 +23,24 @@
 <meta name="twitter:image" content="https://kalinin-sergey.github.io/design/images/og-cover.jpg">
 <script>
 (function(){
-  function go(v){ if(!v.paused) return; var p=v.play(); if(p&&p.catch) p.catch(function(){}); }
-  function fix(v){ if(v.__ap) return; v.__ap=1; v.muted=true; v.defaultMuted=true; v.setAttribute('muted',''); v.setAttribute('playsinline',''); go(v); }
+  var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function(es){
+    es.forEach(function(e){
+      var v = e.target;
+      if (e.isIntersecting) { if (v.preload !== 'auto') v.preload = 'auto'; var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+      else if (!v.paused) v.pause();
+    });
+  }, { rootMargin: '200px 0px', threshold: 0 }) : null;
+  function fix(v){
+    if (v.__ap) return; v.__ap = 1;
+    v.muted = true; v.defaultMuted = true; v.setAttribute('muted',''); v.setAttribute('playsinline','');
+    if (io) io.observe(v); else { var p = v.play(); if (p && p.catch) p.catch(function(){}); }
+  }
   function scan(){ document.querySelectorAll('video[autoplay]').forEach(fix); }
-  new MutationObserver(scan).observe(document.documentElement,{childList:true,subtree:true});
-  document.addEventListener('DOMContentLoaded',scan);
-  ['touchstart','pointerdown','scroll','keydown'].forEach(function(e){ addEventListener(e,function(){ document.querySelectorAll('video[autoplay]').forEach(go); },{once:true,passive:true}); });
-  document.addEventListener('visibilitychange',function(){ if(!document.hidden) document.querySelectorAll('video[autoplay]').forEach(go); });
+  new MutationObserver(scan).observe(document.documentElement, { childList: true, subtree: true });
+  document.addEventListener('DOMContentLoaded', scan);
+  ['touchstart','pointerdown','keydown'].forEach(function(ev){ addEventListener(ev, function(){
+    document.querySelectorAll('video[autoplay]').forEach(function(v){ var r = v.getBoundingClientRect(); if (v.paused && r.bottom > 0 && r.top < innerHeight) v.play().catch(function(){}); });
+  }, { once: true, passive: true }); });
 })();
 </script>
 <!-- Google tag (gtag.js) -->
@@ -496,7 +507,7 @@ html,body{margin:0;background:#070709}
 .ppn a:hover .t5{color:var(--act)}
 </style>
 </helmet>
-<div class="pg"><dc-import name="SiteHeader" active="web" mobile="1" embedded="1" style="display:contents"></dc-import><section class="sec norail"><div class="shell"><main class="main"><div class="pj"><dc-import name="ProjectPanel" title="Made for walking" customer="" project="Shoe retail application design" role="Concept, Design, UI/UX" prev="derma-clear-m.html" prev-title="Derma Clear" next="b-cure-laser-m.html" next-title="B Cure Laser" mobile="1" embedded="1" style="display:contents"></dc-import><div class="pr"><div class="ps"><img src="images/prjmadeforwalking-d01c.webp" alt="Made for walking, screen 1" loading="eager"><video class="pvv" src="video/v-w-mfw.mp4" poster="images/v-w-mfw-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Made for walking, video 1"></video><img src="images/prjmadeforwalking-d01b.webp" alt="Made for walking, screen 2" loading="lazy"></div></div></div></main></div></section><dc-import name="SiteFooter" embedded="1" style="display:contents"></dc-import><div class="lb {{lbCls}}" role="dialog" aria-modal="true" aria-label="Image viewer" onClick="{{lbClick}}" onMouseMove="{{lbMove}}"><img class="lbbg" src="{{lbSrc}}" alt="" aria-hidden="true"><div class="lbsh"></div><figure class="lbf"><span class="lbw"><img class="lbi" src="{{lbSrc}}" alt="{{lbAlt}}"></span><figcaption class="lbc">{{lbAlt}}</figcaption></figure><button class="lbx" type="button" aria-label="Close" onClick="{{lbClose}}"><span></span><span></span></button><div class="lbcur t4" aria-hidden="true">Next</div></div></div>
+<div class="pg"><dc-import name="SiteHeader" active="web" mobile="1" embedded="1" style="display:contents"></dc-import><section class="sec norail"><div class="shell"><main class="main"><div class="pj"><dc-import name="ProjectPanel" title="Made for walking" customer="" project="Shoe retail application design" role="Concept, Design, UI/UX" prev="derma-clear-m.html" prev-title="Derma Clear" next="b-cure-laser-m.html" next-title="B Cure Laser" mobile="1" embedded="1" style="display:contents"></dc-import><div class="pr"><div class="ps"><img src="images/prjmadeforwalking-d01c.webp" alt="Made for walking, screen 1" loading="eager"><video class="pvv" src="video/v-w-mfw.mp4" poster="images/v-w-mfw-poster.webp" autoplay muted loop playsinline preload="none" aria-label="Made for walking, video 1"></video><img src="images/prjmadeforwalking-d01b.webp" alt="Made for walking, screen 2" loading="lazy"></div></div></div></main></div></section><dc-import name="SiteFooter" embedded="1" style="display:contents"></dc-import><div class="lb {{lbCls}}" role="dialog" aria-modal="true" aria-label="Image viewer" onClick="{{lbClick}}" onMouseMove="{{lbMove}}"><img class="lbbg" src="{{lbSrc}}" alt="" aria-hidden="true"><div class="lbsh"></div><figure class="lbf"><span class="lbw"><img class="lbi" src="{{lbSrc}}" alt="{{lbAlt}}"></span><figcaption class="lbc">{{lbAlt}}</figcaption></figure><button class="lbx" type="button" aria-label="Close" onClick="{{lbClose}}"><span></span><span></span></button><div class="lbcur t4" aria-hidden="true">Next</div></div></div>
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":2909}}'>
 class Component extends DCLogic {
